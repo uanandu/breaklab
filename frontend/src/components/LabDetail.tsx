@@ -41,6 +41,7 @@ interface LabDetailView {
   Title: string;
   StageTitle: string;
   Status: string;
+  Type: string;
   Difficulty: number;
   EstimatedMinutes: number;
   Tags: string[] | null;
@@ -529,7 +530,7 @@ function LabDetailContent({ fixedLabID }: { fixedLabID?: string }) {
                 <Heading level={3}>Guided steps</Heading>
                 <List hasDividers edge="outset">
                   {view.Guided.map((step, i) => (
-                    <ListItem key={i} label={step.Do} description={step.Why} />
+                    <ListItem key={i} label={<>{step.Do}</>} description={step.Why ? <>{step.Why}</> : undefined} />
                   ))}
                 </List>
               </VStack>
@@ -541,7 +542,7 @@ function LabDetailContent({ fixedLabID }: { fixedLabID?: string }) {
                 {view.Practice.Task && <Text>{view.Practice.Task}</Text>}
                 <List hasDividers edge="outset">
                   {view.Practice.Questions.map((q, i) => (
-                    <ListItem key={i} label={q.Prompt} description={q.Answer} />
+                    <ListItem key={i} label={<>{q.Prompt}</>} description={q.Answer ? <>{q.Answer}</> : undefined} />
                   ))}
                 </List>
               </VStack>
